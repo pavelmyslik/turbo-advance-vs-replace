@@ -1,0 +1,17 @@
+<hgroup>
+  <h1>Articles</h1>
+</hgroup>
+
+<input type="text" placeholder="Search...">
+
+<%= turbo_frame_tag "articles", data: { turbo_action: :advance } do %>
+  <ul>
+    <% @articles.each do |article| %>
+      <li>
+        <%= link_to article.name, article, data: { turbo_frame: "_top" } %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%== @pagy.series_nav %>
+<% end %>
