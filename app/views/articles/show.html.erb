@@ -1,0 +1,25 @@
+<article>
+  <h1><%= @article.name %></h1>
+</article>
+
+<%= turbo_frame_tag "tab_content", data: { turbo_action: :replace } do %>
+  <nav class="tabs" style="justify-content: flex-start; gap: 1rem;">
+    <% if @active_tab == "overview" %>
+      <strong>Overview</strong>
+    <% else %>
+      <%= link_to "Overview", article_path(@article, tab: "overview") %>
+    <% end %>
+
+    <% if @active_tab == "metadata" %>
+      <strong>Metadata</strong>
+    <% else %>
+      <%= link_to "Metadata", article_path(@article, tab: "metadata") %>
+    <% end %>
+  </nav>
+
+  <%= render "articles/tabs/#{@active_tab}", article: @article %>
+<% end %>
+
+<nav>
+  <%= link_to "← All Articles", articles_path %>
+</nav>
